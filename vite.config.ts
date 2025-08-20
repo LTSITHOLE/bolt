@@ -114,6 +114,13 @@ export default defineConfig((config) => {
         buffer: 'vite-plugin-node-polyfills/polyfills/buffer',
       },
     },
+    server: {
+      allowedHosts: [
+        'bolt.62.169.22.236.sslip.io', // Specific Coolify domain
+        '*.sslip.io',                  // Wildcard for other Coolify domains
+        'localhost',                   // For local development
+      ],
+    },
     plugins: [
       nodePolyfills({
         include: ['buffer', 'process', 'util', 'stream'],
@@ -134,7 +141,6 @@ export default defineConfig((config) => {
               map: null,
             };
           }
-
           return null;
         },
       },
